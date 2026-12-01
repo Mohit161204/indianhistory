@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background-color: #ccc7c79b;
+  overflow-x: hidden;
+}
+.int-nav {
+  position:relative;
+  top: 2rem;
+  left: 100px;
+  z-index: 10;
+  max-width: 1250px;
+}
+
+.int-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.int-nav ul li a {
+  display: block;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  color: white;
+  text-decoration: none;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.int-nav ul li a:hover {
+  background-color: #9e6620; /* Same color as the sidebar hover */
+  color: white;
+}
+#bgimage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: blur(0px) brightness(30%);
+  opacity: 1;
+}
+.logo_main {
+  position: absolute;
+  display: flex;
+  border-radius: 10px;
+  height: 200px;
+  width: 200px;
+  background-image: url(../assets/logo_main.png);
+  background-size: 200px 200px;
+  top: 10px;
+  right: 10px;
+}
+.int-content-area {
+  position: absolute;
+  top: 250px; /* Adjust this value to place it perfectly under your nav bar */
+  left: 100px;
+  right: 2rem;
+  z-index: 5;
+}
+.war {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-height: fit-content;
+  margin-bottom: 2rem;
+}
+.war-grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 14rem;
+  align-items: flex-start;
+  background-color: transparent;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.photo-container {
+  width: 350px;
+  height: 350px;
+  background-color: #fff;
+  border-radius: 8px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+
+.photo-container img {
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.4s ease;
+}
+.photo-container:hover img {
+  transform: scale(1.1);
+}
+
+.content-container {
+  color: white;
+  font-size: 1rem;
+}
+.heading {
+  display: flex;
+  justify-content: center;
+  text-decoration: underline;
+  font-weight: 900;
+  font-size: 2rem;
+}
+.miniheading {
+  display: flex;
+  justify-content: flex-start;
+  font-weight: 600;
+  max-width: max-content;
+  font-size: 1.3rem;
+}
+.link {
+  color: rgb(234, 125, 125);
+  font-size: 1.1rem;
+}
+.name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-decoration: underline solid;
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+.vertical-sidebar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  height: 44.6%;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+  padding: 20px 0;
+  border-top-right-radius: 16px;
+  z-index: 999;
+}
+
+.menu-item {
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  font-weight: bold;
+  color: #555;
+  text-transform: capitalize;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  transform: scale(1.2);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background-color: #9e6620;
+  color: white;
+}
+
+.menu-item a,
+.menu-item i {
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}

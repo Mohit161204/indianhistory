@@ -1,0 +1,135 @@
+/* General Body Styles */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #e0e5ec;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+#bgimage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: blur(0px) brightness(30%);
+  opacity: 1;
+}
+.logo_main{
+  position: absolute;
+  display: flex;
+  border-radius: 10px;
+  height: 200px;
+  width: 200px;
+  background-image: url(../assets/logo_main.png);
+  background-size:200px 200px;
+  top: 10px;
+  right: 10px;
+}
+.vertical-sidebar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  height: 44.6%;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+  padding: 20px 0;
+  border-top-right-radius: 16px;
+  z-index: 999;
+}
+
+.menu-item {
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  font-weight: bold;
+  color: #555;
+  text-transform: capitalize;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  transform: scale(1.2);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background-color: #9e6620;
+  color: white;
+}
+
+.menu-item a,
+.menu-item i {
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Main container, arranges all 6 digits in a vertical column */
+.clock-container {
+  display: flex;
+  flex-direction: column; /* Stack sliders vertically */
+  align-items: center;
+  justify-content: center;
+  gap: 25px; /* Space between each horizontal slider */
+}
+
+/* Container for each digit, using Grid for easy overlay */
+.digit-column {
+  display: grid;
+  place-items: center;
+}
+
+/* The fixed circular highlight in the background */
+.viewer-highlight {
+  grid-area: 1 / 1; /* Overlay with stick */
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: inset 7px 7px 15px #a3b1c6, inset -7px -7px 15px #ffffff;
+  z-index: 1;
+}
+
+/* The moving stick, horizontal */
+.stick {
+  grid-area: 1 / 1; /* Overlay with highlight */
+  display: flex;
+  flex-direction: row; /* Numbers are in a row */
+  align-items: center;
+  padding: 0 15px;
+  box-shadow: 7px 7px 15px #a3b1c6, -7px -7px 15px #ffffff;
+  border-radius: 45px; /* Pill shape */
+  z-index: 2;
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Styling for each number on the stick */
+.number {
+  width: 70px; /* Horizontal space for each number */
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #5b6a7e;
+}
+

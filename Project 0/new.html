@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream</title>
+    <link rel="stylesheet" href="css/new.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="viewport">
+        <div class="text-container">
+          <h1>Visit The</h1>
+          <h1>Prosperous</h1>
+          <div class="logo_main"></div>
+          <div class="image-container">
+            <div class="logo_main"></div>
+            <a class="shlokpart1">"उत्तरं यत्समुद्रस्य</a>
+            <a class="shlokpart2">हिमाद्रेश्चैव दक्षिणं,</a>
+            <a class="shlokpart3">वर्षं तद् भारतं</a>
+            <a class="shlokpart4">नाम भारती यत्र संततिः"</a>
+            <a class="rajmudra">
+              <img class="rajmudra" src="assets/rajmudra.png" alt="rajmudra" />
+            </a>
+            <a href="explore.html" target="_self">
+              <button class="explore-button">Explore</button>
+            </a>
+            <a
+              class="image1"
+              href="info1.html"
+              target="_self"
+              style="text-decoration: none; color: inherit"
+            >
+              <figure class="photo-container">
+                <div class="image-area">
+                  <img src="assets/shivaji maharaj.jpeg" alt="Photo" />
+                </div>
+                <div class="photo-name">Shivaji maharaj</div>
+              </figure>
+            </a>
+            <a
+              class="image2"
+              href="info.html"
+              target="_self"
+              style="text-decoration: none; color: inherit"
+            >
+              <figure class="photo-container">
+                <div class="image-area">
+                  <img src="assets/maharana pratap.jpeg" alt="Photo" />
+                </div>
+                <div class="photo-name">Maharana Pratap</div>
+              </figure>
+            </a>
+            <a
+              class="image3"
+              href="info.html"
+              target="_self"
+              style="text-decoration: none; color: inherit"
+            >
+              <figure class="photo-container">
+                <div class="image-area">
+                  <img src="assets/chanakya.jpeg" alt="Photo" />
+                </div>
+                <div class="photo-name">Chanakya</div>
+              </figure>
+            </a>
+            <a
+              class="image4"
+              href="info.html"
+              target="_self"
+              style="text-decoration: none; color: inherit"
+            >
+              <figure class="photo-container">
+                <div class="image-area">
+                  <img src="assets/sambhaji maharaj.jpeg" alt="Photo" />
+                </div>
+                <div class="photo-name">Sambhaji Maharaj</div>
+              </figure>
+            </a>
+            <a
+              class="image5"
+              href="info.html"
+              target="_self"
+              style="text-decoration: none; color: inherit"
+            >
+              <figure class="photo-container">
+                <div class="image-area">
+                  <img src="assets/ashoka samrat.jpeg" alt="Photo" />
+                </div>
+                <div class="photo-name">Ashoka Samrat</div>
+              </figure>
+            </a>
+          </div>
+          <p>History Of</p>
+          <p>India</p>
+        </div>
+      </div>
+    </div>
+    <div class="vertical-sidebar">
+      <div class="menu-item">
+        <a class="menu-item" href="new.html" target="_self">
+          <i class="fas fa-home"></i> </a
+        ><!-- Home Icon -->
+      </div>
+      <div class="menu-item">
+        <a class="menu-item" href="login.html" target="_self">
+          <i class="fas fa-user"></i>
+        </a>
+        <!-- Profile Icon -->
+      </div>
+      <div class="menu-item">
+        <a class="menu-item" href="settings.html" target="_self">
+          <i class="fas fa-cog"></i>
+        </a>
+        <!-- Settings Icon -->
+      </div>
+      <div class="menu-item">
+        <i class="fas fa-sign-out-alt"></i>
+        <!-- Logout Icon -->
+      </div>
+    </div>
+    <div class="message">
+      <span class="fade-text">I</span>
+      <div class="heart"></div>
+      <!-- Replaced SVG with a CSS heart -->
+      <span class="fade-text">India</span>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const imageContainer = document.querySelector(".image-container");
+        const textContainer = document.querySelector(".text-container");
+        let animationFrameId = null;
+
+        function updateCircleSize() {
+          // Get scroll progress (0 to 1)
+          const scrollProgress =
+            window.scrollY /
+            (document.documentElement.scrollHeight - window.innerHeight);
+
+          // Calculate the diagonal of the viewport for maximum circle size
+          const maxSize = Math.sqrt(
+            Math.pow(window.innerWidth, 2) + Math.pow(window.innerHeight, 2)
+          );
+          const startSize = 85;
+
+          // Calculate target size with easing
+          const easedProgress = Math.pow(scrollProgress, 1.5); // Makes the animation slower at the start
+          const targetSize = startSize + easedProgress * (maxSize - startSize);
+
+          // Update circle size
+          imageContainer.style.clipPath = `circle(${targetSize}px at 45% center )`;
+
+          // Fade out text gradually
+          const textOpacity = Math.max(0, 1 - scrollProgress * 2);
+          const texts = textContainer.querySelectorAll("h1,p");
+          texts.forEach((text) => {
+            text.style.opacity = textOpacity;
+          });
+        }
+
+        // Throttled scroll handler using requestAnimationFrame
+        function onScroll() {
+          if (!animationFrameId) {
+            animationFrameId = requestAnimationFrame(() => {
+              updateCircleSize();
+              animationFrameId = null;
+            });
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", updateCircleSize);
+
+        // Initial update
+        updateCircleSize();
+      });
+    </script>
+  </body>
+</html>

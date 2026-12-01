@@ -1,0 +1,179 @@
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #ccc7c79b;
+  overflow-x: hidden;
+}
+
+#bgimage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: blur(0px) brightness(30%);
+  opacity: 1;
+}
+.logo_main {
+  position: absolute;
+  display: flex;
+  border-radius: 10px;
+  height: 200px;
+  width: 200px;
+  background-image: url(../assets/logo_main.png);
+  background-size: 200px 200px;
+  top: 10px;
+  right: 10px;
+}
+.bgshlok1 {
+  position: absolute;
+  color: white;
+  top: 65%;
+  left: 60%;
+  font-size: 3rem;
+  font-weight: 800;
+  text-decoration: underline;
+  transform: text-shadow 0.6s ease-in-out;
+  z-index: 1;
+}
+.bgshlok1:hover {
+  text-shadow: 0 0 8px #9e6620, 0 0 16px #9e6620, 0 0 24px #9e6620;
+}
+.name {
+  position: absolute;
+  color: #a09b8d;
+  top: 5%;
+  left: 50%;
+  font-size: 3rem;
+  font-weight: 800;
+  text-decoration: underline;
+}
+.logo {
+  position: absolute;
+  top: 0%;
+  left: 5%;
+  width: auto;
+  height: 65%;
+}
+.vertical-sidebar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  height: 44.6%;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+  padding: 20px 0;
+  border-top-right-radius: 16px;
+  z-index: 999;
+}
+
+.menu-item {
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  font-weight: bold;
+  color: #555;
+  text-transform: capitalize;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  transform: scale(1.2);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background-color: #9e6620;
+  color: white;
+}
+
+.menu-item a,
+.menu-item i {
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  top: 100%;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.image {
+  width: 48%;
+  height: auto;
+  min-height: 100vh;
+  object-fit: cover;
+  display: flex;
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: black; /* Dot color set to black */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dot:hover {
+  box-shadow: 0 0 25px 10px rgb(255, 200, 0); /* Enlarged white circle on hover */
+}
+
+.dot:active {
+  transform: scale(1.3);
+}
+
+.dot.highlight {
+  box-shadow: 0 0 15px 10px #9e6620; /* Highlight white circle for inactive dots */
+}
+
+/* Tooltip styling */
+.tooltip {
+  position: absolute;
+  padding: 5px 10px;
+  background-color: black;
+  color: white;
+  font-size: 14px;
+  border-radius: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1000;
+  opacity: 0.9;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Tooltip arrow */
+.tooltip .arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid black;
+  bottom: -6px; /* Position arrow at the bottom center */
+  left: 50%;
+  transform: translateX(-50%);
+}

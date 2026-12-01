@@ -1,0 +1,239 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background-color: #ccc7c79b;
+  overflow-x: hidden;
+}
+#bgimage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: blur(0px) brightness(30%);
+  opacity: 1;
+}
+.logo_main {
+  position: absolute;
+  display: flex;
+  border-radius: 10px;
+  height: 200px;
+  width: 200px;
+  background-image: url(../assets/logo_main.png);
+  background-size: 200px 200px;
+  top: 10px;
+  right: 10px;
+}
+.vertical-sidebar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  height: 44.6%;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+  padding: 20px 0;
+  border-top-right-radius: 16px;
+  z-index: 999;
+}
+
+.menu-item {
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  font-weight: bold;
+  color: #555;
+  text-transform: capitalize;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  transform: scale(1.2);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background-color: #9e6620;
+  color: white;
+}
+
+.menu-item a,
+.menu-item i {
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+.beginning {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px;
+  border-radius: 1rem;
+  background-color: transparent;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-height: fit-content;
+  max-width: 500px;
+  top: 3rem;
+  left: 13rem;
+}
+.mid1 {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px;
+  border-radius: 1rem;
+  background-color: transparent;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-height: fit-content;
+  max-width: 500px;
+  top: 13rem;
+  left: 51rem;
+}
+.mid2 {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px;
+  border-radius: 1rem;
+  background-color: transparent;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-height: fit-content;
+  max-width: 500px;
+  top: 23rem;
+  left: 13rem;
+}
+.end {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px;
+  border-radius: 1rem;
+  background-color: transparent;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-height: fit-content;
+  max-width: 500px;
+  top: 33rem;
+  left: 51rem;
+}
+
+.info-content {
+  color: white;
+  text-align: center;
+  max-width: 1100px;
+  text-decoration: none;
+}
+.info-content h3 {
+  font-size: 2rem;
+  color: #9e6620;
+  margin-bottom: 1rem;
+}
+.info-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Style for the 3D model viewer */
+#animated-model {
+  /* Positioning */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* This keeps it centered horizontally */
+  top: -750px; /* Start position: above the screen */
+  filter: brightness(60%);
+
+  /* Size */
+  width: 100px;
+  height: 750px;
+
+  /* Animation */
+  animation: fallFromTop 2s ease-out 0.5s forwards;
+  /* animation-name | duration | timing-function | delay | fill-mode */
+}
+
+/* Animation definition */
+@keyframes fallFromTop {
+  from {
+    top: -750px; /* Start from above the screen */
+    opacity: 0;
+  }
+  to {
+    /* End position: calc(viewport height - model height) */
+    top: calc(100vh - 750px);
+    opacity: 1;
+  }
+}
+.journey-content-area {
+  position: absolute;
+  top: 100vh; /* Adjust this value to place it perfectly under your nav bar */
+  left: 100px;
+  right: 2rem;
+  z-index: 5;
+}
+.thirty,
+.fortysix,
+.seventyfour,
+.eighty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 95vh;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  background-image: url(../assets/coronationbg.png);
+  background-size: cover;
+  box-shadow: 0 10px 30px rgba(250, 250, 250, 0.5);;
+  margin-bottom: 5rem;
+  position: sticky;
+  top: 0;
+}
+.journey-content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  text-align: center;
+  max-width: 1350px;
+}
+.journey-content h1 {
+  display: flex;
+  padding: 0.5rem 1rem;
+  justify-content: center;
+  font-size: 3rem;
+  color: white;
+  width: fit-content;
+  margin-bottom: 0.5rem;
+  text-decoration: underline;
+  border: 1px solid white;
+  border-radius: 8px;
+}
+.journey-content h1:hover {
+  background-color: #9e6620; /* Same color as the sidebar hover */
+  color: white;
+}
+.journey-content p {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login/Register Form</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <img src="assets/back3.png" id="bgimage" />
+    <div class="logo_main"></div>
+    <div class="container">
+      <div class="vertical-sidebar">
+        <div class="menu-item">
+          <a href="new.html" target="_self">
+            <i class="fas fa-home"></i>
+          </a>
+        </div>
+        <div class="menu-item">
+          <a href="login.html" target="_self">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+        <div class="menu-item">
+          <a href="settings.html" target="_self">
+            <i class="fas fa-cog"></i>
+          </a>
+        </div>
+        <div class="menu-item">
+          <i class="fas fa-sign-out-alt"></i>
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="blue-section">
+          <div class="blue-content">
+            <h2 id="welcome-text">HI!👋</h2>
+            <p id="account-text">Already have an account?</p>
+            <button id="toggle-btn" class="toggle-btn">Login</button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-content">
+            <h2 id="form-title" style="justify-content: center; display: flex">
+              Registration
+            </h2>
+            <form id="auth-form">
+              <div class="input-group username-group">
+                <i data-lucide="user" class="input-icon"></i>
+                <input type="text" placeholder="Username" />
+              </div>
+              <div class="input-group">
+                <i data-lucide="mail" class="input-icon"></i>
+                <input type="email" placeholder="Email" />
+              </div>
+              <div class="input-group">
+                <i data-lucide="lock" class="input-icon"></i>
+                <input type="password" placeholder="Password" />
+              </div>
+              <div class="forgot-password">
+                <a href="#" class="forgot-link">Forgot Password?</a>
+              </div>
+              <button type="submit" class="submit-btn">Register</button>
+            </form>
+
+            <div class="social-section">
+              <p class="social-text">or register with social platforms</p>
+              <div class="social-buttons">
+                <button class="social-btn">
+                  <i data-lucide="mail" class="social-icon"></i>
+                </button>
+                <button class="social-btn">
+                  <i data-lucide="facebook" class="social-icon"></i>
+                </button>
+                <button class="social-btn">
+                  <i data-lucide="phone" class="social-icon"></i>
+                </button>
+                <button class="social-btn">
+                  <i data-lucide="instagram" class="social-icon"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Get DOM elements
+        const blueSection = document.querySelector(".blue-section");
+        const toggleBtn = document.getElementById("toggle-btn");
+        const welcomeText = document.getElementById("welcome-text");
+        const accountText = document.getElementById("account-text");
+        const formTitle = document.getElementById("form-title");
+        const submitBtn = document.querySelector(".submit-btn");
+        const usernameGroup = document.querySelector(".username-group");
+        const forgotPassword = document.querySelector(".forgot-password");
+        const socialText = document.querySelector(".social-text");
+
+        let isLoginMode = false;
+
+        // Toggle between login and register modes
+        toggleBtn.addEventListener("click", () => {
+          blueSection.classList.add("animating");
+
+          setTimeout(() => {
+            isLoginMode = !isLoginMode;
+
+            // Update blue section content
+            welcomeText.textContent = isLoginMode ? "WELCOME BACK!👋" : "HI!👋";
+            accountText.textContent = isLoginMode
+              ? "Don't have an account?"
+              : "Already have an account?";
+            toggleBtn.textContent = isLoginMode ? "Register" : "Login";
+
+            // Update form content
+            formTitle.textContent = isLoginMode ? "Login" : "Registration";
+            submitBtn.textContent = isLoginMode ? "Login" : "Register";
+
+            // Toggle username field visibility
+            usernameGroup.style.display = isLoginMode ? "none" : "block";
+
+            // Toggle forgot password link visibility
+            forgotPassword.style.display = isLoginMode ? "block" : "none";
+
+            // Update social text
+            socialText.textContent = `or ${
+              isLoginMode ? "login" : "register"
+            } with social platforms`;
+
+            // Toggle blue section position
+            blueSection.classList.toggle("login-mode");
+          }, 1000);
+
+          setTimeout(() => {
+            blueSection.classList.remove("animating");
+          }, 1250);
+        });
+
+        // Prevent form submission (for demo purposes)
+        document.getElementById("auth-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+        });
+      });
+    </script>
+  </body>
+</html>

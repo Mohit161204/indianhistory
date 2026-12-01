@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/page7.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <img src="assets/back3.png" id="bgimage" />
+    <div class="logo_main"></div>
+    <a class="bgshlok1">यतो धर्मस्ततो जयः</a>
+    <a class="name">Maharashtra</a>
+    <a class="logo">
+        <img class="logo" src="assets/logo.png" alt="rajmudra" />
+    </a>
+    <div class="vertical-sidebar">
+      <div class="menu-item">
+        <a href="new.html" target="_self">
+          <i class="fas fa-home"></i>
+        </a>
+      </div>
+      <div class="menu-item">
+        <a href="login.html" target="_self">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+      <div class="menu-item">
+        <a href="settings.html" target="_self">
+          <i class="fas fa-cog"></i>
+        </a>
+      </div>
+      <div class="menu-item">
+        <i class="fas fa-sign-out-alt"></i>
+      </div>
+    </div>
+     <div class="container">
+      <img src="assets/maharashtra.png" alt="Interactive" class="image" />
+
+      <!-- Dots with tooltip and redirection -->
+      <div
+        class="dot"
+        style="top: 15%; left: 37%"
+        data-tooltip="Rajgarh fort"
+        data-link="page1.html"
+      ></div>
+    <script>
+      const dots = document.querySelectorAll(".dot");
+      let timer;
+
+      // Function to add highlight
+      function addHighlight() {
+        dots.forEach((dot) => {
+          dot.classList.add("highlight");
+        });
+      }
+
+      // Function to remove highlight
+      function removeHighlight() {
+        dots.forEach((dot) => {
+          dot.classList.remove("highlight");
+        });
+      }
+
+      dots.forEach((dot) => {
+        // Add hover tooltip
+        dot.addEventListener("mouseenter", () => {
+          clearTimeout(timer); // Clear timeout
+          removeHighlight();
+
+          // Show tooltip
+          const tooltip = document.createElement("div");
+          tooltip.classList.add("tooltip");
+          tooltip.innerText = dot.dataset.tooltip;
+
+          // Create arrow for the tooltip
+          const arrow = document.createElement("div");
+          arrow.classList.add("arrow");
+          tooltip.appendChild(arrow);
+
+          // Append tooltip to the body
+          document.body.appendChild(tooltip);
+
+          // Position tooltip dynamically based on the dot's position and scroll offset
+          const rect = dot.getBoundingClientRect();
+          const scrollTop =
+            window.scrollY || document.documentElement.scrollTop;
+          const scrollLeft =
+            window.scrollX || document.documentElement.scrollLeft;
+          tooltip.style.top = `${
+            rect.top + scrollTop - tooltip.offsetHeight - 10
+          }px`; // Position above dot
+          tooltip.style.left = `${
+            rect.left + scrollLeft + rect.width / 2 - tooltip.offsetWidth / 2
+          }px`;
+
+          // Store tooltip in dot for cleanup
+          dot._tooltip = tooltip;
+        });
+
+        // Remove tooltip on mouse leave
+        dot.addEventListener("mouseleave", () => {
+          if (dot._tooltip) {
+            dot._tooltip.remove();
+            dot._tooltip = null;
+          }
+          // Restart highlight after 3 seconds
+          timer = setTimeout(addHighlight, 300);
+        });
+
+        // Redirect on click
+        dot.addEventListener("click", () => {
+          window.location.href = dot.dataset.link;
+        });
+      });
+
+      // Add initial highlight
+      addHighlight();
+    </script>
+  </body>
+</html>

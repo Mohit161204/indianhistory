@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/settings.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <img src="assets/back3.png" id="bgimage" />
+    <div class="logo_main"></div>
+    <div class="vertical-sidebar">
+      <div class="menu-item">
+        <a href="new.html" target="_self">
+          <i class="fas fa-home"></i>
+        </a>
+      </div>
+      <div class="menu-item">
+        <a href="login.html" target="_self">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+      <div class="menu-item">
+        <a href="settings.html" target="_self">
+          <i class="fas fa-cog"></i>
+        </a>
+      </div>
+      <div class="menu-item">
+        <i class="fas fa-sign-out-alt"></i>
+      </div>
+    </div>
+    <div class="clock-container" id="clock"></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const clockContainer = document.getElementById("clock");
+        const sticks = [];
+        // Max values for [H1, H2, M1, M2, S1, S2]
+        const digitMaxValues = [2, 9, 5, 9, 5, 9];
+
+        // --- Create Clock Structure ---
+        digitMaxValues.forEach((maxValue) => {
+          const column = document.createElement("div");
+          column.className = "digit-column";
+
+          const highlight = document.createElement("div");
+          highlight.className = "viewer-highlight";
+
+          const stickElement = createStick(maxValue);
+
+          column.appendChild(highlight);
+          column.appendChild(stickElement);
+          clockContainer.appendChild(column);
+
+          sticks.push({ element: stickElement, max: maxValue });
+        });
+
+        function createStick(maxNum) {
+          const stick = document.createElement("div");
+          stick.className = "stick";
+          for (let i = 0; i <= maxNum; i++) {
+            const numDiv = document.createElement("div");
+            numDiv.className = "number";
+            numDiv.textContent = i;
+            stick.appendChild(numDiv);
+          }
+          return stick;
+        }
+
+        // --- Main Clock Update Function ---
+        function updateClock() {
+          const now = new Date();
+          const h = now.getHours().toString().padStart(2, "0");
+          const m = now.getMinutes().toString().padStart(2, "0");
+          const s = now.getSeconds().toString().padStart(2, "0");
+          const timeDigits = (h + m + s).split("");
+
+          const itemWidth = 70; // Width of each number, must match CSS
+
+          sticks.forEach((stickInfo, index) => {
+            const digit = parseInt(timeDigits[index], 10);
+
+            // The formula calculates the horizontal shift needed
+            const centerOffset = stickInfo.max / 2;
+            const translateX = (centerOffset - digit) * itemWidth;
+
+            stickInfo.element.style.transform = `translateX(${translateX}px)`;
+          });
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+      });
+    </script>
+  </body>
+</html>
